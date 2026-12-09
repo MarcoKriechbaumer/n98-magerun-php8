@@ -79,7 +79,7 @@ final class ConflictsCommandTest extends TestCase
      * @return ConflictsCommand
      * @param array<string, array<string, string[]>> $return
      */
-    private function getCommandWithMockLoadRewrites(array $return)
+    private function getCommandWithMockLoadRewrites(array $return): \PHPUnit\Framework\MockObject\MockObject
     {
         $commandMock = $this->getMockBuilder(ConflictsCommand::class)
             ->setMockClassName('ConflictsCommandMock')

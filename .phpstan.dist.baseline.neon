@@ -55,12 +55,6 @@ parameters:
 			path: src/N98/Magento/Command/Customer/CreateDummyCommand.php
 
 		-
-			message: '#^Instanceof between mixed and Mage_Customer_Model_Attribute will always evaluate to false\.$#'
-			identifier: instanceof.alwaysFalse
-			count: 1
-			path: src/N98/Magento/Command/Customer/InfoCommand.php
-
-		-
 			message: '#^Call to an undefined method object\:\:getResource\(\)\.$#'
 			identifier: method.notFound
 			count: 1

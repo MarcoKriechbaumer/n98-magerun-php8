@@ -65,9 +65,8 @@ final class ModulesTest extends TestCase
      *
      * @param string $option
      * @param string $value
-     * @return MockObject|ArrayInput
      */
-    private function filter($option = null, $value = null)
+    private function filter($option = null, $value = null): \PHPUnit\Framework\MockObject\MockObject
     {
         $defaultOptions = ['codepool' => false, 'status' => false, 'vendor' => false];
         $options = $defaultOptions;

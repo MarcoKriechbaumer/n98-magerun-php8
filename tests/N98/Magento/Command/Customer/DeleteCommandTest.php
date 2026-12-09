@@ -16,15 +16,15 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 final class DeleteCommandTest extends TestCase
 {
-    private $command;
+    private \PHPUnit\Framework\MockObject\MockObject $command;
 
-    private $customerModel;
+    private \PHPUnit\Framework\MockObject\MockObject $customerModel;
 
-    private $customerCollection;
+    private \PHPUnit\Framework\MockObject\MockObject $customerCollection;
 
-    private $questionHelper;
+    private \PHPUnit\Framework\MockObject\MockObject $questionHelper;
 
-    private $parameterHelper;
+    private \PHPUnit\Framework\MockObject\MockObject $parameterHelper;
 
 
 
@@ -41,7 +41,7 @@ final class DeleteCommandTest extends TestCase
     /**
      * @param string[] $methods
      */
-    private function getCustomerModel(array $methods)
+    private function getCustomerModel(array $methods): \PHPUnit\Framework\MockObject\MockObject
     {
         $className = $this->getModelClassName('customer/customer');
         return $this->getMockBuilder($className)
@@ -53,7 +53,7 @@ final class DeleteCommandTest extends TestCase
     /**
      * @param string[] $methods
      */
-    private function getCustomerCollection(array $methods)
+    private function getCustomerCollection(array $methods): \PHPUnit\Framework\MockObject\MockObject
     {
         $className = $this->getResourceClassName('customer/customer_collection');
         return $this->getMockBuilder($className)

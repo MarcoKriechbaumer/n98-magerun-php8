@@ -12,9 +12,9 @@ use Symfony\Component\Console\Tester\CommandTester;
  */
 final class ChangePasswordCommandTest extends TestCase
 {
-    private $command;
+    private \PHPUnit\Framework\MockObject\MockObject $command;
 
-    private $userModel;
+    private \PHPUnit\Framework\MockObject\MockObject $userModel;
 
     private $commandName = 'admin:user:change-password';
 

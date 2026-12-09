@@ -14,9 +14,9 @@ use Symfony\Component\Console\Tester\CommandTester;
  */
 final class DeleteUserCommandTest extends TestCase
 {
-    private $command;
+    private \PHPUnit\Framework\MockObject\MockObject $command;
 
-    private $userModel;
+    private \PHPUnit\Framework\MockObject\MockObject $userModel;
 
     protected function setUp(): void
     {

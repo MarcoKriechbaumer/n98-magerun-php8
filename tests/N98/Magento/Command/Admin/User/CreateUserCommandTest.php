@@ -16,13 +16,13 @@ use Symfony\Component\Console\Tester\CommandTester;
  */
 final class CreateUserCommandTest extends TestCase
 {
-    private $command;
+    private \PHPUnit\Framework\MockObject\MockObject $command;
 
-    private $userModel;
+    private \PHPUnit\Framework\MockObject\MockObject $userModel;
 
-    private $roleModel;
+    private \PHPUnit\Framework\MockObject\MockObject $roleModel;
 
-    private $rulesModel;
+    private \PHPUnit\Framework\MockObject\MockObject $rulesModel;
 
     private $commandName = 'admin:user:create';
 
@@ -66,26 +66,7 @@ final class CreateUserCommandTest extends TestCase
             ->disableOriginalConstructor()
             ->onlyMethods(['ask'])
             ->getMock();
-
-        $questionHelper->expects(self::at(0))
-            ->method('ask')
-            ->willReturn('aydin');
-
-        $questionHelper->expects(self::at(1))
-            ->method('ask')
-            ->willReturn('aydin@hotmail.co.uk');
-
-        $questionHelper->expects(self::at(2))
-            ->method('ask')
-            ->willReturn('p4ssw0rd');
-
-        $questionHelper->expects(self::at(3))
-            ->method('ask')
-            ->willReturn('Aydin');
-
-        $questionHelper->expects(self::at(4))
-            ->method('ask')
-            ->willReturn('Hassan');
+        $questionHelper->expects($this->exactly(5))->method('ask')->willReturnOnConsecutiveCalls('aydin', 'aydin@hotmail.co.uk', 'p4ssw0rd', 'Aydin', 'Hassan');
 
         $this->roleModel
             ->expects($this->once())

@@ -48,7 +48,7 @@ class Application extends BaseApplication
     /**
      * @var string
      */
-    public const APP_VERSION = '4.1.3';
+    public const APP_VERSION = '4.1.4';
 
     private static string $logo = "
      ___ ___

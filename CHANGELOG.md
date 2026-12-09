@@ -1,6 +1,14 @@
 RECENT CHANGES
 ==============
 
+4.1.4
+-----
+
+- Fix: Update twig/twig to 3.31.1 (security advisories for the sandbox), Composer constraint no longer allows the
+       affected versions
+- Update dev dependencies: phpstan/phpstan 2.4.0, phpstan/phpstan-phpunit 2.1.10, rector/rector 2.9.4,
+       composer/composer 2.11.2, friendsofphp/php-cs-fixer 3.95.30
+
 4.1.3
 -----
 

@@ -54,7 +54,6 @@ jobs:
       - name: Validate mysql service
         run: |
           echo "Checking mysql service"
-          sudo apt-get install -y mysql-client
           mysql --host 127.0.0.1 --port ${{ job.services.mysql.ports['3306'] }} -uroot -proot -e "SHOW DATABASES"
 
       - name: Install OpenMage

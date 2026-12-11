@@ -1,9 +1,19 @@
 version: 2
 updates:
+  # Security updates are opened right away, independent of this schedule
   - package-ecosystem: "composer"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
+    groups:
+      # dev tools only, merge without a release
+      composer-dev:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+      # shipped in the phar, needs a release
+      composer-prod:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
     ignore:
       # OpenMage requires nesbot/carbon ^2 and n98-magerun's autoloader takes
       # precedence over OpenMage's, so Carbon 3 would also replace it in core
@@ -12,4 +22,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]
